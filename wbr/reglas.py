@@ -15,6 +15,9 @@ from wbr.config import CFG
 
 R = CFG["reglas"]
 
+# columna que identifica cada tarea: un mismo valor no puede aparecer dos veces
+ID_TAREA = {"respuestas": "id_tarea", "calidad_flujo": "pregunta_id", "flujo_c": "pregunta_id"}
+
 # columnas, columna de fecha, ventana esperada ("semana" | "cuatro" | None), revisar cobertura diaria
 ESPEC = {
     "productividad": (["fecha", "rater", "tareas", "horas"], "fecha", "semana", True),
@@ -61,6 +64,15 @@ def validar_archivo(tipo: str, ruta, ctx: dict, clave_conteo: str, corrida_id: i
     faltan, sobran = [c for c in cols if c not in df.columns], [c for c in df.columns if c not in cols]
     if faltan or sobran:
         hallazgo("columnas", f"columnas faltantes {faltan} y sobrantes {sobran}", faltan=faltan, sobran=sobran)
+    # 2b. tareas duplicadas (el mismo ID de tarea aparece más de una vez)
+    col_id = ID_TAREA.get(tipo)
+    if col_id and col_id in df.columns:
+        repetidos = df[df[col_id].duplicated(keep=False)]
+        if len(repetidos):
+            ids = repetidos[col_id].astype(str).unique()
+            extra = len(repetidos) - len(ids)
+            hallazgo("tarea_duplicada", f"{len(ids)} tarea(s) aparecen más de una vez ({extra} fila(s) de más de {len(df)}); "
+                     f"por ejemplo {', '.join(ids[:3])}", ids=list(ids[:20]), filas_de_mas=int(extra))
     # 3. rango de fechas y cobertura de días
     if col_fecha and ventana and col_fecha in df.columns:
         desde, hasta = (ctx["desde"], ctx["hasta"]) if ventana == "semana" else (ctx["desde4"], ctx["hasta4"])

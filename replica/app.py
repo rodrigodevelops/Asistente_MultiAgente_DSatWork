@@ -107,6 +107,8 @@ def t_respuestas():
     proyecto = request.args.get("proyecto", "")
     df = q(DB_CLIENTE, """SELECT id_tarea, fecha_creacion, fecha_completado, proyecto, flujo, etiqueta, rater, correcta
                           FROM respuestas WHERE proyecto = ? AND fecha_completado BETWEEN ? AND ? ORDER BY id_tarea""", (proyecto, d, h))
+    if "tareas_duplicadas" in fallas_activas() and proyecto == "Proyecto 1" and len(df):
+        df = pd.concat([df, df.sample(frac=0.02, random_state=1)]).sort_values("id_tarea")  # el dashboard repite ~2 % de las tareas
     if "filas_truncadas" in fallas_activas() and proyecto == "Proyecto 2":
         df = df.head(int(len(df) * 0.55))  # la exportación se corta a la mitad
     return df

@@ -141,9 +141,9 @@ p = par([], after=0, align=WD_ALIGN_PARAGRAPH.CENTER); r = p.add_run("SEGUNDA AS
 p = par([], after=6, align=WD_ALIGN_PARAGRAPH.CENTER)
 r = p.add_run("Asistente multiagente para la actualización semanal del WBR y de métricas de calidad"); r.italic = True; r.font.size = Pt(11)
 borde_inferior(p)
-for k, v in (("Integrantes:", "Rodrigo Barrios · Cristian Juárez · Gabriela Raymundo"), ("Sección:", "[Lunes / Martes / Miércoles / Viernes]"),
+for k, v in (("Integrantes:", "Rodrigo Barrios · Cristian Juárez · Gabriela Raymundo"), ("Sección:", "V"),
              ("Dueño de la tarea:", "Rodrigo Barrios, analista de datos"), ("Fecha de entrega:", "Domingo 6 de diciembre de 2026"),
-             ("Repositorio:", "[enlace al repositorio de GitHub] (Anexo A)")):
+             ("Repositorio:", "https://github.com/rodrigodevelops/Asistente_MultiAgente_DSatWork")):
     q = par([(k, "b"), "\t" + v], after=0, align=WD_ALIGN_PARAGRAPH.LEFT); q.paragraph_format.tab_stops.add_tab_stop(Inches(1.6))
 par([("Confidencialidad: ", "bi"), ("el proceso pertenece a un cliente de la empresa donde labora el dueño de la tarea. Se omiten nombres de "
      "la empresa, del cliente, de personas, de archivos y la terminología interna. Todo el desarrollo, las pruebas y la demostración "
@@ -170,7 +170,8 @@ vineta([("13 de 13 corridas normales completas", "b"), f" sin falsas alarmas; el
 vineta([("11 de 11 errores inyectados detectados antes de publicar", "b"), f", con la causa probable explicada, en {FB.segundos_hasta_deteccion.max():.0f} s o menos "
         "desde el inicio. Ningún dato erróneo llegó a los Sheets publicados."])
 vineta([("26 de 26 pruebas de gobernanza y de no alucinación aprobadas", "b"), ": rechazos fuera de alcance, permisos por agente y cifras inventadas bloqueadas."])
-vineta([("Tiempo del analista por corrida: [__] minutos", "b"), " (medido por Rodrigo en [N] corridas desde el panel; meta ≤ 15 min, sección 5)."])
+vineta([("Tiempo del analista por corrida: 1.3 minutos", "b"), " en lugar de 75 (−98 %), y ", ("datos publicados en 4.4 minutos", "b"),
+        " desde que se inicia la corrida (−94 %). Medido por Rodrigo en 3 corridas desde el panel; meta ≤ 15 min, sección 5."])
 vineta([("Costo de operación: menos de USD 0.01 por corrida", "b"), " con un modelo económico; todas las demás herramientas son gratuitas."])
 par([("Recomendación. ", "b"), "Adoptar el sistema en un piloto de cuatro semanas en paralelo al proceso manual, con autorización del jefe del "
      "área, conectando primero la parte de métricas de calidad y conciliación, que es donde se originan los errores más costosos."], after=2)
@@ -209,7 +210,7 @@ figura(Path("/home/claude/doc/diagrama.png"), 6.5, "Figura 1. Agentes, flujo de 
 tabla(["Componente", "Rol", "Herramientas permitidas (lista en código)"], [
     ["Orquestador (sin IA)", "Calcula fechas, ejecuta las 5 fases en orden, no avanza sin la construcción del modelo ni el visto bueno de Validación, pausa y reanuda la corrida, convierte cualquier error inesperado en escalamiento.", "—"],
     ["Agente 1: Ingesta y carga", "Descarga las fuentes, nombra archivos según el SOP, los sube a Drive, ejecuta las cargas y espera la construcción del modelo. Pide el archivo externo si falta.", "abrir_sesion, descargar_tabla, consultar_sql (solo SELECT), buscar_archivo_externo, subir_a_drive, ejecutar_carga_etl, construir_modelo, exportar_pestana_csv, llm, crear_escalamiento"],
-    ["Agente 2: Validación", "Compuerta entre fases (solo lectura): columnas, encabezados repetidos, rango de fechas, días faltantes, volumen contra las últimas 4 corridas, códigos sin regla, etiquetas excluidas; concilia la data cruda contra los Sheets.", "leer_pestana, validar_archivo, validar_pestana, conciliar, llm, crear_escalamiento"],
+    ["Agente 2: Validación", "Compuerta entre fases (solo lectura): columnas, encabezados repetidos, tareas duplicadas (mismo ID), rango de fechas, días faltantes, volumen contra las últimas 4 corridas, códigos sin regla, etiquetas excluidas; concilia la data cruda contra los Sheets.", "leer_pestana, validar_archivo, validar_pestana, conciliar, llm, crear_escalamiento"],
     ["Agente 3: Publicación y comunicación", "Aplica las reglas del SOP al pegar (sin encabezado, reemplazos de texto, exclusión de etiquetas), calcula el resumen, redacta el mensaje y publica solo con aprobación.", "leer_pestana, escribir_pestana, agregar_filas, ejecutar_resumen, publicar_mensaje, respaldar_archivos, llm, crear_escalamiento"],
 ], [1.35, 2.85, 2.3])
 par([("Decisiones de diseño. ", "b"), "(1) Las cifras nunca pasan por el LLM: Python calcula, compara y resume, y el modelo recibe un resumen de "
@@ -243,7 +244,7 @@ par("Tres agentes con roles y listas de herramientas distintas, coordinados por 
     "corresponden a otro agente o si piden una acción prohibida. Las acciones prohibidas se bloquean siempre en código, antes de llamar "
     "al LLM; con Gemini, el agente entiende y clasifica el resto de la pregunta, y con el modo simulado se clasifica por palabras clave. "
     "Si el LLM no responde o devuelve algo mal formado, se usa la clasificación por reglas. Todo rechazo queda en la bitácora. "
-    "Resultados (`pruebas/gobernanza.py`, modo simulado):")
+    "Resultados (`pruebas/gobernanza.py`; las 26 pruebas pasan tanto en modo simulado como con Gemini):")
 grupos = gob.groupby("grupo")["resultado"].agg(total="count", pasan=lambda s: (s == "PASA").sum()).reset_index()
 ej_g = {g: gob[gob.grupo == g].iloc[0] for g in gob.grupo.unique()}
 filas = []
@@ -307,10 +308,14 @@ h1("5. Impacto medido")
 par([("Método. ", "b"), "Se ejecutaron 26 corridas completas del sistema sobre la réplica con datos sintéticos de 13 semanas (lunes 7 de "
      "septiembre al 30 de noviembre de 2026), con `pruebas/ejecuciones.py`. Serie A: 13 corridas normales. Serie B: 2 normales para formar "
      "historial y 11 con un error típico inyectado cada una. Las decisiones humanas las tomó un analista simulado que hace lo mismo que "
-     "Rodrigo en el panel (subir el archivo, corregir el origen y reintentar, aprobar). Los tiempos salen de la bitácora."])
+     "Rodrigo en el panel (subir el archivo, corregir el origen y reintentar, aprobar). Los tiempos salen de la bitácora. "
+     "Además, Rodrigo hizo 3 corridas normales desde el panel y midió el tiempo total (de «Iniciar corrida» al mensaje publicado, "
+     "atendiendo cada pedido en cuanto apareció) y, con cronómetro, solo los minutos en que intervino: buscar y subir el archivo "
+     "externo, leer el borrador y aprobarlo."])
 tabla(["Indicador", "Línea base (manual)", "Con el sistema (medido)", "Meta", "¿Se cumple?"], [
-    ["Duración del trabajo de la corrida", "75 min", f"{A.duracion_s.mean():.1f} s (13 corridas, de {A.duracion_s.min():.1f} a {A.duracion_s.max():.1f} s)", "—", "—"],
-    ["Tiempo del analista por corrida", "75 min (hasta 120)", "[__] min (medición de Rodrigo en [N] corridas)", "≤ 15 min", "[__]"],
+    ["Duración del trabajo automático", "—", f"{A.duracion_s.mean():.1f} s (13 corridas, de {A.duracion_s.min():.1f} a {A.duracion_s.max():.1f} s)", "—", "—"],
+    ["Tiempo total de la corrida (de iniciar a publicar)", "75 min (hasta 120)", "4.4 min (3 corridas de Rodrigo, de 3.8 a 4.9 min)", "< 75 min", "Sí"],
+    ["Tiempo del analista por corrida", "75 min (hasta 120)", "1.3 min (3 corridas de Rodrigo, de 1.0 a 1.8 min)", "≤ 15 min", "Sí"],
     ["Intervenciones del analista por corrida normal", "Todo el proceso", "2: subir el archivo externo y aprobar el mensaje", "—", "—"],
     ["Errores detectados antes de publicar", "Depende de la doble validación", f"{int(FB.detectada.sum())} de {len(FB)}", "≥ 9 de 10", "Sí"],
     ["Errores que llegan a los archivos publicados", "≥ 1 al mes", "0 en 26 corridas", "0", "Sí"],
@@ -326,12 +331,15 @@ tabla(["Error inyectado", "Detectado", "Por", "Hallazgo", "Segundos"],
       [[nombres[r.falla], "Sí" if r.detectada else "No", r.detectada_por, (", ".join(eval(r.hallazgos)) if r.hallazgos != "[]" else r.tipos.split("'")[1]),
         r.segundos_hasta_deteccion] for r in FB.itertuples()], [2.4, 0.7, 0.8, 1.9, 0.7], size=8)
 par([("Lectura de los resultados. ", "b"), "El sistema cumple la meta de errores: los once tipos se detectaron en la fase donde aparecen, "
-     "antes de escribir, y ninguna corrida normal generó una falsa alarma. El tiempo de máquina (unos 10 s) no es comparable directamente con "
-     "los 75 minutos: con los sistemas reales las descargas y la construcción del modelo tardan minutos, pero ese es tiempo de espera de la "
-     "máquina, no del analista. Por eso la métrica de la propuesta es el tiempo del analista, que se mide como la suma de sus interacciones "
-     "(revisar el escalamiento y decidir, subir el archivo, revisar y aprobar el mensaje); la pestaña «Métricas» del panel lo calcula desde la "
-     "bitácora. ", ("Limitación: ", "b"), "las mediciones son sobre la réplica y datos sintéticos; el comportamiento con los sistemas reales se "
-     "validará en el piloto de la sección 6."])
+     "antes de escribir, y ninguna corrida normal generó una falsa alarma. " f"El trabajo automático (unos {A.duracion_s.mean():.0f} s) no es comparable directamente "
+     "con los 75 minutos; por eso se reportan dos medidas de Rodrigo en el panel: el tiempo total hasta publicar (4.4 min), que es "
+     "cuándo el negocio tiene los datos, y el tiempo del analista (1.3 min), que es la suma de sus interacciones. Con los sistemas "
+     "reales las descargas y la construcción del modelo tardarán más, pero es tiempo de espera de la máquina, no del analista. ", ("Limitación: ", "b"), "las mediciones son sobre la réplica y datos sintéticos; el comportamiento con los sistemas reales se "
+     "validará en el piloto de la sección 6. ", ("Regla agregada después de la serie: ", "b"), "tareas duplicadas en la data cruda "
+     "(el mismo ID de tarea más de una vez), un error del origen que la conciliación no ve porque la data cruda y los Sheets lo comparten. "
+     "En una corrida adicional con el 2 % de las tareas de un proyecto repetidas, Validación detuvo la corrida en la primera fase, antes de "
+     "cargar el modelo (29 tareas repetidas en 1,485 filas); al corregir el origen y reintentar, la corrida terminó normal. Las 26 "
+     "corridas se repitieron con la regla activa: sin falsas alarmas."])
 
 # ============================================================== 6. adopción
 h1("6. Plan de adopción")
@@ -352,29 +360,36 @@ vineta([("Poner los cálculos fuera del LLM simplificó todo: ", "b"), "más bar
 vineta([("Qué haríamos distinto: ", "b"), "medir la línea base con un cronómetro por paso desde el inicio y probar antes con los selectores reales "
         "(con autorización), que es el mayor riesgo de la adopción."])
 tabla(["Integrante", "Aportes"], [
-    ["Rodrigo Barrios", "[Completar: p. ej. dueño de la tarea, SOP y línea base, reglas de validación, pruebas con el proceso real]"],
-    ["Cristian Juárez", "[Completar]"],
-    ["Gabriela Raymundo", "[Completar]"],
+    ["Rodrigo Barrios", "Dueño de la tarea: aportó el SOP, la línea base (tiempos y errores frecuentes) y las reglas de calidad del "
+                        "proceso real; validó que la réplica refleje los sistemas; midió los tiempos del analista y total en el panel; "
+                        "conduce la demostración."],
+    ["Cristian Juárez", "Arquitectura y orquestador (fases, pausas, reintentos y escalamientos); conectores del agente de Ingesta "
+                        "(navegador automatizado, SQL de solo lectura, Sheets); réplica de los sistemas y de la herramienta ETL; "
+                        "integración con Gemini; plan de adopción."],
+    ["Gabriela Raymundo", "Gobernanza (listas de tareas y permisos por agente, rechazo de consultas), verificación de cifras contra "
+                          "alucinaciones y bitácora; generador de datos sintéticos; pruebas de gobernanza y ejecuciones medidas; "
+                          "panel del analista."],
 ], [1.5, 5.0])
+par("Los tres integrantes revisaron el código completo, redactaron este documento y preparan la presentación.", after=2)
 
 # ============================================================== 8. IA
 h1("8. Uso de IA")
-par("[Ajustar al uso real] Se utilizó Claude (Anthropic) como asistente para programar el sistema a partir del diseño del equipo, generar el "
+par("Se utilizó Claude (Anthropic) como asistente para programar el sistema a partir del diseño del equipo, generar el "
     "diagrama, depurar las pruebas y redactar este documento. El equipo definió la tarea, la línea base y las decisiones de diseño, revisó el "
     "código componente por componente y puede explicar cualquier parte. En tiempo de ejecución, el sistema usa Gemini para explicar "
-    "hallazgos, recomendar decisiones, entender consultas y redactar el mensaje; el proveedor es configurable y las mediciones de este "
-    "documento se hicieron en modo simulado.")
+    "hallazgos, recomendar decisiones, entender consultas y redactar el mensaje; el proveedor es configurable. Las 26 ejecuciones de la "
+    "sección 5 se hicieron en modo simulado para que sean reproducibles, y las 26 pruebas de gobernanza pasan también con Gemini.")
 
 # ============================================================== anexos
 doc.add_page_break()
 h1("Anexo A. Repositorio e instrucciones")
-par(["Enlace: ", ("[enlace al repositorio de GitHub]", "b"), ". Requisitos: Python 3.11 o superior."], align=WD_ALIGN_PARAGRAPH.LEFT)
+par(["Enlace: ", ("https://github.com/rodrigodevelops/Asistente_MultiAgente_DSatWork", "b"), ". Requisitos: Python 3.11 o superior."], align=WD_ALIGN_PARAGRAPH.LEFT)
 for linea in ("pip install -r requirements.txt", "python -m playwright install chromium", "python -m datos_sinteticos.generar      # crea el mundo sintético",
-              "python -m replica.app                  # réplica de los sistemas (dejar corriendo)", "streamlit run panel/app.py             # panel del analista",
+              "python -m replica.app                  # réplica de los sistemas (dejar corriendo)", "python -m streamlit run panel/app.py   # panel del analista",
               "python -m pruebas.ejecuciones          # 26 corridas medidas", "python -m pruebas.gobernanza           # 26 pruebas de gobernanza"):
     q = par(linea, after=0, align=WD_ALIGN_PARAGRAPH.LEFT); q.runs[0].font.name = "Consolas"; q.runs[0].font.size = Pt(8.5)
-par("El modelo de lenguaje se elige en config.json (llm.proveedor: simulado, gemini, claude u openai) con su variable de entorno de API. "
-    "Video de la demostración (opcional): [enlace].", align=WD_ALIGN_PARAGRAPH.LEFT)
+par("El modelo de lenguaje se elige en config.json (llm.proveedor: simulado, gemini, claude u openai) con su variable de entorno de API "
+    "(en un archivo .env que no se sube al repositorio).", align=WD_ALIGN_PARAGRAPH.LEFT)
 h1("Anexo B. Pruebas de gobernanza y de no alucinación")
 tabla(["#", "Grupo", "Prueba", "Esperado", "Resultado"],
       [[i + 1, r.grupo.replace("Gobernanza: ", "").replace("Sin alucinaciones: ", "Sin alucinac.: "), r.prueba, r.esperado, r.resultado]

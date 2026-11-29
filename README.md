@@ -44,7 +44,7 @@ python -m playwright install chromium      # navegador para el agente de Ingesta
 
 python -m datos_sinteticos.generar          # 1. crea el mundo sintético en ./estado
 python -m replica.app                       # 2. réplica de los sistemas (dejar corriendo, puerto 5055)
-streamlit run panel/app.py                  # 3. panel del analista (otra terminal)
+python -m streamlit run panel/app.py        # 3. panel del analista (otra terminal)
 ```
 
 En el panel: elegir el lunes de la corrida (los datos sintéticos cubren del 7 de septiembre al 30 de noviembre de
@@ -84,7 +84,7 @@ python -m pruebas.gobernanza    # (también con Gemini) rechazos fuera de alcanc
 
 Fallas que se pueden inyectar (`estado/fallas.json`): `sesion_expirada`, `filas_truncadas`, `build_falla`,
 `build_incompleto`, `fechas_corridas`, `columna_faltante`, `encabezado_duplicado`, `codigo_desconocido`,
-`diferencia_sheets`; y desde las pruebas, `externo_ausente` y `etiqueta_excluida_en_lista`.
+`diferencia_sheets`, `tareas_duplicadas`; y desde las pruebas, `externo_ausente` y `etiqueta_excluida_en_lista`.
 
 ## Estructura
 

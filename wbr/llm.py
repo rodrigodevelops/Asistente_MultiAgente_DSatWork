@@ -186,6 +186,7 @@ CAUSAS = {
     "codigo_desconocido": "apareció un código de flujo nuevo que no está en la tabla de reemplazos",
     "etiqueta_excluida_en_lista": "se agregó a la lista de producción una etiqueta de la categoría que debe excluirse",
     "reemplazo_pendiente": "quedaron códigos de flujo sin reemplazar por su nombre",
+    "tarea_duplicada": "la fuente entregó la misma tarea más de una vez; inflaría el conteo de tareas y movería el accuracy",
     "etiqueta_duplicada": "la etiqueta se agregó dos veces a la lista de producción",
     "semana_duplicada": "la semana ya estaba en el reporte diario y se agregaría dos veces",
     "diferencia_conciliacion": "lo pegado en los Sheets no coincide con la data cruda (pegado incompleto o modelo desactualizado)",
@@ -227,7 +228,8 @@ def _p_consulta(h):
 
 # Regla de respaldo para la recomendación (la usa el modo simulado o si el LLM no responde)
 REINTENTAR = {"archivo_vacio", "encabezado_duplicado", "columnas", "fechas_fuera_de_rango", "dias_faltantes", "conteo_atipico",
-              "etiqueta_excluida_en_lista", "etiqueta_duplicada", "reemplazo_pendiente", "semana_duplicada", "diferencia_conciliacion"}
+              "etiqueta_excluida_en_lista", "etiqueta_duplicada", "reemplazo_pendiente", "semana_duplicada", "diferencia_conciliacion",
+              "tarea_duplicada"}
 
 
 def recomendacion_por_regla(h):
