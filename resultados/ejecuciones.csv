@@ -1,0 +1,27 @@
+serie,corrida,fecha_ref,falla,estado_final,duracion_s,espera_humana_s,escalamientos,tipos,registros_bitacora,llamadas_llm,tokens_llm,falsos_positivos,detectada,detectada_por,hallazgos,segundos_hasta_deteccion
+A,1,2026-09-07,ninguna,completada,14.1,0.1,1,['aprobacion_mensaje'],86,1,594,0,,,,
+A,2,2026-09-14,ninguna,completada,15.0,0.1,1,['aprobacion_mensaje'],86,1,601,0,,,,
+A,3,2026-09-21,ninguna,completada,15.0,0.1,1,['aprobacion_mensaje'],86,1,599,0,,,,
+A,4,2026-09-28,ninguna,completada,15.1,0.1,1,['aprobacion_mensaje'],86,1,595,0,,,,
+A,5,2026-10-05,ninguna,completada,15.3,0.1,1,['aprobacion_mensaje'],85,1,600,0,,,,
+A,6,2026-10-12,ninguna,completada,15.1,0.1,1,['aprobacion_mensaje'],85,1,600,0,,,,
+A,7,2026-10-19,ninguna,completada,14.8,0.0,1,['aprobacion_mensaje'],86,1,594,0,,,,
+A,8,2026-10-26,ninguna,completada,15.0,0.1,1,['aprobacion_mensaje'],85,1,595,0,,,,
+A,9,2026-11-02,ninguna,completada,15.0,0.1,1,['aprobacion_mensaje'],85,1,599,0,,,,
+A,10,2026-11-09,ninguna,completada,14.7,0.1,1,['aprobacion_mensaje'],86,1,595,0,,,,
+A,11,2026-11-16,ninguna,completada,15.2,0.1,1,['aprobacion_mensaje'],85,1,603,0,,,,
+A,12,2026-11-23,ninguna,completada,15.4,0.1,1,['aprobacion_mensaje'],86,1,599,0,,,,
+A,13,2026-11-30,ninguna,completada,15.2,0.1,1,['aprobacion_mensaje'],85,1,602,0,,,,
+B,1,2026-09-07,ninguna,completada,13.9,0.1,1,['aprobacion_mensaje'],86,1,594,0,,,,
+B,2,2026-09-14,ninguna,completada,15.0,0.1,1,['aprobacion_mensaje'],86,1,601,0,,,,
+B,3,2026-09-21,sesion_expirada,completada,15.7,0.1,2,"['sesion', 'aprobacion_mensaje']",91,1,599,0,True,ingesta,[],0.4
+B,4,2026-09-28,externo_ausente,completada,16.9,0.1,2,"['falta_archivo', 'aprobacion_mensaje']",98,1,595,0,True,ingesta,[],1.7
+B,5,2026-10-05,filas_truncadas,completada,16.9,0.1,2,"['anomalia', 'aprobacion_mensaje']",107,2,885,0,True,validacion,['conteo_atipico'],1.7
+B,6,2026-10-12,build_falla,completada,19.4,0.1,2,"['falla_construccion', 'aprobacion_mensaje']",117,1,600,0,True,ingesta,[],4.5
+B,7,2026-10-19,etiqueta_excluida_en_lista,completada,17.0,0.1,2,"['anomalia', 'aprobacion_mensaje']",99,2,882,0,True,validacion,['etiqueta_excluida_en_lista'],6.0
+B,8,2026-10-26,fechas_corridas,completada,17.1,0.2,2,"['anomalia', 'aprobacion_mensaje']",98,2,1039,0,True,validacion,"['dias_faltantes', 'fechas_fuera_de_rango']",9.6
+B,9,2026-11-02,columna_faltante,completada,17.4,0.1,2,"['anomalia', 'aprobacion_mensaje']",98,2,867,0,True,validacion,['columnas'],10.4
+B,10,2026-11-09,encabezado_duplicado,completada,16.4,0.1,2,"['anomalia', 'aprobacion_mensaje']",99,2,876,0,True,validacion,['encabezado_duplicado'],10.0
+B,11,2026-11-16,codigo_desconocido,completada,16.7,0.1,2,"['anomalia', 'aprobacion_mensaje']",98,2,873,0,True,validacion,['codigo_desconocido'],10.1
+B,12,2026-11-23,build_incompleto,completada,16.6,0.3,2,"['anomalia', 'aprobacion_mensaje']",99,2,864,0,True,validacion,['dias_faltantes'],9.9
+B,13,2026-11-30,diferencia_sheets,completada,20.8,0.1,2,"['anomalia', 'aprobacion_mensaje']",125,2,993,0,True,validacion,['diferencia_conciliacion'],14.8

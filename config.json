@@ -1,0 +1,27 @@
+{
+  "estado_dir": "estado",
+  "portal_url": "http://127.0.0.1:5055",
+  "portal_usuario": "analista",
+  "portal_clave": "demo123",
+  "navegador_headless": true,
+  "tiempo_max_build_s": 90,
+  "llm": {
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite"
+  },
+  "hojas": {
+    "backend": "local"
+  },
+  "chat": {
+    "backend": "archivo",
+    "slack_webhook_env": "SLACK_WEBHOOK_URL"
+  },
+  "reglas": {
+    "tolerancia_conteo_min": 0.7,
+    "tolerancia_conteo_max": 1.4,
+    "tolerancia_accuracy_pp": 0.1,
+    "prefijo_etiqueta_excluida": "EXC_",
+    "codigos_flujo": {"FA": "Flujo A", "FB": "Flujo B"},
+    "proyectos": ["Proyecto 1", "Proyecto 2", "Proyecto 3", "Proyecto 4"]
+  }
+}

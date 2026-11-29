@@ -1,0 +1,5 @@
+.env
+estado/
+__pycache__/
+*.pyc
+resultados/sistema_*.db
